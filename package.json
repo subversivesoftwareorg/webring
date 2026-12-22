@@ -9,15 +9,15 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/webring-widget.esm.js",
-      "require": "./dist/webring-widget.iife.js"
+      "default": "./dist/webring-widget.esm.js"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
     "typecheck": "tsc --noEmit",
     "dev": "node esbuild.config.mjs --serve",
     "test": "vitest run",
