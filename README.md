@@ -326,7 +326,7 @@ The `DataLayer` interface in `src/core/types.ts` defines the contract between th
 ```bash
 npm install          # install dependencies
 npm run dev          # start dev server at http://localhost:3000/demo/
-npm run build        # produce dist/webring-widget.{esm,iife}.js
+npm run build        # produce dist/webring-widget.{esm,iife}.js and .d.ts files
 npm run typecheck    # run tsc --noEmit
 npm test             # run vitest
 npm run test:watch   # run vitest in watch mode
@@ -365,7 +365,7 @@ test/
 ### Build tooling
 
 - **esbuild** bundles to ESM (ES2022) and IIFE (ES2020), with a CSS-as-string plugin that inlines the Shadow DOM stylesheet.
-- **TypeScript** is used for type checking only (`tsc --noEmit`); esbuild handles compilation.
+- **TypeScript** type-checks the source (`tsc --noEmit`) and, as the last step of `npm run build`, emits `.d.ts` declarations into `dist/` using `tsconfig.build.json`. esbuild handles compilation.
 - **vitest** with `happy-dom` for unit and component tests.
 
 ## CORS
