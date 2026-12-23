@@ -9,7 +9,7 @@ An embeddable web component that fetches, merges, and displays entries from mult
 ### CDN / script tag
 
 ```html
-<script src="https://your-cdn.example.com/webring-widget.iife.js"></script>
+<script src="https://subversivesoftware.org/js/webring-widget.iife.js"></script>
 
 <webring-widget
   sources="https://alice.example.com/feed.json,https://bob.example.com/feed.json"
