@@ -9,7 +9,7 @@ An embeddable web component that fetches, merges, and displays entries from mult
 ### CDN / script tag
 
 ```html
-<script src="https://your-cdn.example.com/webring-widget.iife.js"></script>
+<script src="https://subversivesoftware.org/js/webring-widget.iife.js"></script>
 
 <webring-widget
   sources="https://alice.example.com/feed.json,https://bob.example.com/feed.json"
@@ -30,16 +30,16 @@ An embeddable web component that fetches, merges, and displays entries from mult
 
 ### npm
 
+The widget is not published to npm yet. (The `webring-widget` package currently on npm is unrelated to this project.) For now, use the script tag above, or build the bundles from source:
+
 ```bash
-npm install webring-widget
+git clone https://github.com/subversivesoftwareorg/webring.git
+cd webring
+npm ci
+npm run build
 ```
 
-```js
-import "webring-widget";
-
-// or, import the class for programmatic use:
-import { WebringWidget } from "webring-widget";
-```
+This writes `dist/webring-widget.iife.js`, for a classic `<script>` tag, and `dist/webring-widget.esm.js`, an ES module that also exports `WebringWidget`, `fetchFeeds`, `merge` and `validateFeed`. Serve either file from your own site.
 
 ## Creating a feed
 
