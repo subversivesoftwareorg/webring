@@ -34,11 +34,14 @@ if (isServe) {
     outfile: resolve(__dirname, "dist/webring-widget.esm.js"),
     target: "es2022",
   });
-  const { host, port } = await ctx.serve({
+  // esbuild >= 0.25 returns every host the server accepts, not a single one.
+  const { hosts, port } = await ctx.serve({
     servedir: resolve(__dirname),
     port: 3000,
   });
-  console.log(`Dev server running at http://${host}:${port}/demo/`);
+  for (const host of hosts) {
+    console.log(`Dev server running at http://${host}:${port}/demo/`);
+  }
 } else {
   await Promise.all([
     esbuild.build({
